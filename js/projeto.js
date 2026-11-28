@@ -1,5 +1,5 @@
-/* Páginas de projeto (projetos/<projeto>/index.html): a entrada dos blocos ao rolar, a tela ampliada ao
-   clicar num print e, na página da Lisa, o vídeo dela (na resolução da tela, tocando só quando aparece). */
+/* Páginas de projeto (projetos/<projeto>/index.html): a entrada dos blocos ao rolar e a tela ampliada ao
+   clicar num print. */
 (function () {
   'use strict';
 
@@ -45,31 +45,5 @@
         window.open(img.currentSrc || img.src, '_blank', 'noopener');
       });
     });
-  }
-
-  // ── o vídeo da Lisa ──
-  var v = document.querySelector('.pj-lisa-video');
-  if (v) {
-    var base = v.getAttribute('data-base') || '';
-    var dpr = window.devicePixelRatio || 1;
-    // a mesma escolha da página inicial: celular, computador e, em tela de alta densidade, a versão HD
-    var ver = window.innerWidth < 700 ? 'cel' : (dpr >= 1.3 ? 'hd' : 'pc');
-    v.poster = base + 'lisa-pronta-' + ver + '.webp';
-    if (!reduzido) {
-      v.muted = true;
-      v.src = base + 'lisa-pronta-' + ver + '.mp4';
-      var naTela = !temIO;
-      var tocar = function () {
-        if (!naTela || document.hidden) { v.pause(); return; }
-        var p = v.play();
-        if (p && p.catch) p.catch(function () { /* sem autoplay: fica a imagem */ });
-      };
-      if (temIO) {
-        new IntersectionObserver(function (es) { naTela = es[0].isIntersecting; tocar(); }).observe(v);
-      } else {
-        tocar();
-      }
-      document.addEventListener('visibilitychange', tocar);
-    }
   }
 })();
