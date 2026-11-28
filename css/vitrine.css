@@ -700,6 +700,8 @@
   transition: border-color 0.3s ease, background 0.3s ease;
 }
 .site-link:hover { border-color: var(--copper); background: rgba(212, 148, 74, 0.08); }
+/* o mesmo botão levando à página de cada projeto (projetos/*): no destaque da Lisa, centralizado */
+.lisa-mais { display: inline-flex; margin-top: 26px; position: relative; z-index: 1; }
 
 /* ══════════════════ BEYOND SOFTWARE HOUSE ══════════════════ */
 .lab-intro {
